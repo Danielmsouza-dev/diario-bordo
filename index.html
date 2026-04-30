@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diário de Bordo</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#2c3e50">
+  <meta name="description" content="Registre suas atividades diárias">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📔 Diário de Bordo</h1>
+      <button id="installBtn" class="install-btn hidden">Instalar App</button>
+    </header>
+
+    <form id="entryForm">
+      <input type="text" id="title" placeholder="Título" required>
+      <textarea id="desc" placeholder="Descrição" rows="3" required></textarea>
+      <input type="date" id="date" required>
+      <button type="submit">➕ Adicionar entrada</button>
+    </form>
+
+    <h2>📌 Minhas anotações</h2>
+    <ul id="entriesList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('Service Worker registrado', reg))
+          .catch(err => console.log('Erro ao registrar SW', err));
+      });
+    }
+  </script>
+</body>
+</html>
